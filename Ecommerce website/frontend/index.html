@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopVault | Online Shopping for Electronics, Apparel, and More</title>
+    <!-- Fonts -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="header-top">
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="logo" id="logo-btn">shopvault.in</div>
+            
+            <div class="nav-item location-nav">
+                <span class="nav-text-top">Deliver to</span>
+                <span class="nav-text-bottom">Location</span>
+            </div>
+
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search ShopVault.in" autocomplete="off">
+                <button class="search-btn">🔍</button>
+                <!-- Search Suggestions Dropdown -->
+                <div class="search-suggestions" id="search-suggestions"></div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Account Section -->
+                <div class="nav-item" id="auth-nav-item">
+                    <span class="nav-text-top" id="user-greeting">Hello, sign in</span>
+                    <span class="nav-text-bottom">Account & Lists</span>
+                </div>
+
+                <div class="nav-item" data-page="orders">
+                    <span class="nav-text-top">Returns</span>
+                    <span class="nav-text-bottom">& Orders</span>
+                </div>
+
+                <div class="nav-item cart-icon" id="cart-btn" data-page="cart">
+                    <span id="cart-badge">0</span>
+                    <span class="nav-text-bottom">Cart</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu -->
+        <nav class="mobile-nav" id="mobile-nav">
+            <div class="mobile-nav-header">
+                <span>Menu</span>
+                <button class="mobile-nav-close" id="mobile-nav-close">✕</button>
+            </div>
+            <div class="mobile-nav-links">
+                <a href="#" class="mobile-nav-link" data-page="home">All Collection</a>
+                <a href="#" class="mobile-nav-link" data-page="home" data-cat="electronics">Electronics</a>
+                <a href="#" class="mobile-nav-link" data-page="home" data-cat="fashion">Fashion</a>
+                <a href="#" class="mobile-nav-link" data-page="home" data-cat="home-kitchen">Home & Kitchen</a>
+                <a href="#" class="mobile-nav-link" data-page="home" data-cat="beauty">Beauty</a>
+                <div class="mobile-nav-divider"></div>
+                <a href="#" class="mobile-nav-link" data-page="orders">Your Orders</a>
+                <a href="#" class="mobile-nav-link" data-page="cart">Shopping Cart</a>
+                <a href="#" class="mobile-nav-link" data-page="profile">Your Account</a>
+            </div>
+        </nav>
+        <div class="mobile-nav-overlay" id="mobile-nav-overlay"></div>
+
+        <nav class="header-bottom">
+            <a href="#" class="nav-link" data-page="home">All Collection</a>
+            <a href="#" class="nav-link" data-page="home" data-cat="electronics">Electronics</a>
+            <a href="#" class="nav-link" data-page="home" data-cat="fashion">Fashion</a>
+            <a href="#" class="nav-link" data-page="home" data-cat="home-kitchen">Home & Kitchen</a>
+            <a href="#" class="nav-link" data-page="home" data-cat="beauty">Beauty</a>
+            <a href="#" class="nav-link hidden" id="logout-btn-header">Logout</a>
+        </nav>
+    </header>
+
+    <main id="app-container">
+        <!-- Page: Home -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&q=80&w=2000" class="hero-banner" alt="Special Offers">
+            </div>
+
+            <!-- Featured Products Section -->
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Featured Products</h2>
+                    <a href="#" class="view-all" onclick="loadFeaturedProducts(); return false;">View All</a>
+                </div>
+                <div class="product-grid featured-grid" id="featured-grid">
+                    <!-- Featured products injected by JS -->
+                </div>
+            </div>
+
+            <!-- Main Products with Sidebar -->
+            <div class="container main-content">
+                <aside class="filters-sidebar" id="filters-sidebar">
+                    <div class="filter-section">
+                        <h3>Sort By</h3>
+                        <select id="sort-select" class="filter-select">
+                            <option value="-created_at">Newest Arrivals</option>
+                            <option value="price">Price: Low to High</option>
+                            <option value="-price">Price: High to Low</option>
+                            <option value="-avg_rating">Top Rated</option>
+                        </select>
+                    </div>
+                    <div class="filter-section">
+                        <h3>Price Range</h3>
+                        <div class="price-inputs">
+                            <input type="number" id="min-price" placeholder="Min" min="0">
+                            <span>to</span>
+                            <input type="number" id="max-price" placeholder="Max" min="0">
+                        </div>
+                        <button class="btn-primary btn-small" onclick="applyPriceFilter()">Apply</button>
+                    </div>
+                    <div class="filter-section">
+                        <h3>Categories</h3>
+                        <div class="category-filters" id="category-filters">
+                            <!-- Categories injected by JS -->
+                        </div>
+                    </div>
+                    <div class="filter-section">
+                        <h3>Customer Rating</h3>
+                        <label class="rating-filter"><input type="radio" name="rating" value="4"> 4★ & above</label>
+                        <label class="rating-filter"><input type="radio" name="rating" value="3"> 3★ & above</label>
+                        <label class="rating-filter"><input type="radio" name="rating" value="0"> All Ratings</label>
+                    </div>
+                    <button class="btn-orange btn-full" onclick="clearFilters()">Clear All Filters</button>
+                </aside>
+
+                <div class="products-area">
+                    <div class="products-header">
+                        <h2 id="products-heading">All Products</h2>
+                        <span id="results-count">Showing all products</span>
+                    </div>
+                    <div class="product-grid" id="product-grid">
+                        <!-- Products injected by JS -->
+                    </div>
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Product Detail -->
+        <section id="page-product" class="page">
+            <div class="container container-medium">
+                <div id="product-detail-content">
+                    <!-- Product detail injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Cart -->
+        <section id="page-cart" class="page">
+            <div class="container container-medium card-padding" style="margin-top: 20px;">
+                <h1>Shopping Cart</h1>
+                <div id="cart-content">
+                    <!-- Cart content injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Checkout -->
+        <section id="page-checkout" class="page">
+            <div class="container container-medium card-padding" style="margin-top: 20px;">
+                <h1>Delivery Address</h1>
+                <form id="checkout-form">
+                    <div class="checkout-grid">
+                        <div class="checkout-form-section">
+                            <div class="form-row">
+                                <label>Full Name <span class="required">*</span></label>
+                                <input type="text" name="full_name" placeholder="Enter your full name" required>
+                            </div>
+                            <div class="form-row">
+                                <label>Mobile Number <span class="required">*</span></label>
+                                <input type="tel" name="phone" placeholder="10-digit mobile number" pattern="[0-9]{10}" maxlength="10" required>
+                                <span class="helper-text">May be used to assist delivery</span>
+                            </div>
+                            <div class="form-row">
+                                <label>Pincode <span class="required">*</span></label>
+                                <input type="text" name="shipping_zip" placeholder="6 digits [0-9] PIN code" pattern="[0-9]{6}" maxlength="6" required>
+                            </div>
+                            <div class="form-row">
+                                <label>Locality / Area / Street <span class="required">*</span></label>
+                                <input type="text" name="shipping_address" placeholder="House No, Building, Street, Area" required>
+                            </div>
+                            <div class="form-row">
+                                <label>City / District / Town <span class="required">*</span></label>
+                                <input type="text" name="shipping_city" placeholder="City" required>
+                            </div>
+                            <div class="form-row">
+                                <label>State <span class="required">*</span></label>
+                                <select name="shipping_state" required>
+                                    <option value="">--Select State--</option>
+                                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                                    <option value="Assam">Assam</option>
+                                    <option value="Bihar">Bihar</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Haryana">Haryana</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Kerala">Kerala</option>
+                                    <option value="Maharashtra">Maharashtra</option>
+                                    <option value="Punjab">Punjab</option>
+                                    <option value="Rajasthan">Rajasthan</option>
+                                    <option value="Tamil Nadu">Tamil Nadu</option>
+                                    <option value="Telangana">Telangana</option>
+                                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                                    <option value="West Bengal">West Bengal</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <input type="hidden" name="shipping_country" value="India">
+                            <div class="form-row">
+                                <label>Address Type</label>
+                                <div class="address-type">
+                                    <label class="radio-label"><input type="radio" name="address_type" value="home" checked> Home (All day delivery)</label>
+                                    <label class="radio-label"><input type="radio" name="address_type" value="work"> Work (Delivery between 10AM - 5PM)</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="checkout-summary-section">
+                            <div class="order-summary" id="checkout-summary">
+                                <!-- Order summary will be injected here -->
+                            </div>
+                            <div class="payment-options">
+                                <h3>Payment Method</h3>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="cod" checked>
+                                    <span class="payment-label">Cash on Delivery (COD)</span>
+                                    <span class="payment-desc">Pay when you receive</span>
+                                </label>
+                                <label class="payment-option">
+                                    <input type="radio" name="payment_method" value="online">
+                                    <span class="payment-label">Pay Online</span>
+                                    <span class="payment-desc">UPI, Cards, NetBanking</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="btn-orange btn-full" style="margin-top: 20px; padding: 14px; font-size: 16px;">
+                                <span class="btn-text">Place Order</span>
+                                <span class="btn-loader hidden"></span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Page: Orders -->
+        <section id="page-orders" class="page">
+            <div class="container container-medium">
+                <h1>Your Orders</h1>
+                <div id="orders-list">
+                    <!-- Orders injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Profile Dashboard -->
+        <section id="page-profile" class="page">
+            <div class="container container-medium">
+                <h1>Your Account</h1>
+                <div class="dashboard-grid">
+                    <div class="dashboard-tile" data-subpage="orders">
+                        <div class="tile-icon">📦</div>
+                        <div class="tile-content">
+                            <h3>Your Orders</h3>
+                            <p>Track, return, or buy things again</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-tile" data-subpage="security">
+                        <div class="tile-icon">🔒</div>
+                        <div class="tile-content">
+                            <h3>Login & Security</h3>
+                            <p>Edit login, name, and email</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-tile" data-subpage="address">
+                        <div class="tile-icon">📍</div>
+                        <div class="tile-content">
+                            <h3>Your Addresses</h3>
+                            <p>Edit addresses for orders and gifts</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Forms (Hidden by default) -->
+                <div id="profile-edit-section" class="hidden card-padding" style="margin-top: 20px;">
+                    <button class="btn-primary" id="back-to-dashboard" style="margin-bottom: 20px;">← Back to Your Account</button>
+                    <h2 id="profile-edit-title">Settings</h2>
+                    <form id="profile-form">
+                        <div id="personal-fields" class="hidden">
+                            <div class="form-group-row">
+                                <input type="text" name="first_name" placeholder="First Name">
+                                <input type="text" name="last_name" placeholder="Last Name">
+                            </div>
+                            <input type="email" name="email" placeholder="Email Address">
+                        </div>
+                        <div id="address-fields" class="hidden">
+                            <input type="text" name="address" placeholder="Street Address">
+                            <div class="form-group-row" style="margin-top: 10px;">
+                                <input type="text" name="city" placeholder="City">
+                                <input type="text" name="state" placeholder="State">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary" style="margin-top: 20px;">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Login -->
+        <section id="page-login" class="page">
+            <div class="container container-narrow card-padding" style="margin-top: 50px;">
+                <h1>Sign-In</h1>
+                <form id="login-form">
+                    <div class="form-row">
+                        <label>Email or Username</label>
+                        <input type="text" name="username" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Password</label>
+                        <input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Sign In</button>
+                    <p style="margin-top: 15px; font-size: 13px;">By continuing, you agree to ShopVault's Conditions of Use and Privacy Notice.</p>
+                </form>
+                <div style="margin-top: 25px; border-top: 1px solid #ddd; padding-top: 15px; text-align: center;">
+                    <p style="font-size: 12px; color: #777; margin-bottom: 10px;">New to ShopVault?</p>
+                    <button class="btn-primary btn-full" id="go-to-register-btn" data-page="register">Create your ShopVault account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Register -->
+        <section id="page-register" class="page">
+            <div class="container container-narrow card-padding" style="margin-top: 50px;">
+                <h1>Create Account</h1>
+                <form id="register-form">
+                    <div class="form-row">
+                        <label>Your Name</label>
+                        <div class="form-group-row">
+                            <input type="text" name="first_name" placeholder="First Name" required>
+                            <input type="text" name="last_name" placeholder="Last Name">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label>Username</label>
+                        <input type="text" name="username" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Email</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="At least 6 characters" required>
+                    </div>
+                    <div class="form-row">
+                        <label>Confirm Password</label>
+                        <input type="password" name="password_confirm" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Create Account</button>
+                </form>
+                <p style="margin-top: 20px; font-size: 13px;">Already have an account? <a href="#" data-page="login">Sign-In</a></p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h3>Subscribe to our newsletter</h3>
+                    <p>Get the latest deals and updates delivered to your inbox</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="Enter your email" required>
+                    <button type="submit" class="btn-orange">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Get to Know Us</h4>
+                    <a href="#">About Us</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Press Releases</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect with Us</h4>
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Make Money with Us</h4>
+                    <a href="#">Sell on ShopVault</a>
+                    <a href="#">Supply to ShopVault</a>
+                    <a href="#">Become an Affiliate</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Let Us Help You</h4>
+                    <a href="#">Your Account</a>
+                    <a href="#">Returns Centre</a>
+                    <a href="#">Help</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ShopVault. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
